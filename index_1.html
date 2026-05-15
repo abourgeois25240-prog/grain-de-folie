@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grain de Folie — Salon de Coiffure</title>
+  <meta name="description" content="Salon de coiffure Grain de Folie à Foncine-le-Haut. Coiffure femme, homme, enfant." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #faf6f0;
+      --warm-white: #fff9f3;
+      --blush: #e8c9b8;
+      --rose: #c9826a;
+      --deep: #3a2a22;
+      --mid: #7a5c50;
+      --light-mid: #b89388;
+      --gold: #c4a46b;
+      --bg: #faf6f0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--bg);
+      color: var(--deep);
+      overflow-x: hidden;
+    }
+
+    /* ── LANG TOGGLE ── */
+    .lang-toggle {
+      position: fixed;
+      top: 1.2rem;
+      right: 1.5rem;
+      z-index: 100;
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--blush);
+      border-radius: 2px;
+      overflow: hidden;
+      background: var(--warm-white);
+    }
+    .lang-toggle button {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.7rem;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--mid);
+      transition: background 0.2s, color 0.2s;
+    }
+    .lang-toggle button.active {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: var(--warm-white);
+      overflow: hidden;
+      padding: 4rem 2rem;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 20%, rgba(232,201,184,0.35) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 10% 80%, rgba(201,130,106,0.15) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-scissors {
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 0.5rem;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.1s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      font-weight: 300;
+      line-height: 1;
+      text-align: center;
+      color: var(--deep);
+      letter-spacing: -0.01em;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.25s forwards;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .hero-tagline {
+      font-size: 0.75rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-top: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.4s forwards;
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 2rem auto;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.55s forwards;
+    }
+
+    .hero-address {
+      font-size: 0.82rem;
+      color: var(--mid);
+      text-align: center;
+      letter-spacing: 0.06em;
+      line-height: 1.9;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.65s forwards;
+    }
+
+    .hero-address a {
+      color: var(--rose);
+      text-decoration: none;
+    }
+    .hero-address a:hover { text-decoration: underline; }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+
+    .btn {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.75rem 2rem;
+      border: 1px solid var(--rose);
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--rose); color: #fff; }
+    .btn-primary:hover { background: var(--deep); border-color: var(--deep); }
+    .btn-outline { background: transparent; color: var(--rose); }
+    .btn-outline:hover { background: var(--rose); color: #fff; }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; }
+
+    .section-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--deep);
+      margin-bottom: 2rem;
+    }
+
+    .section-title em { font-style: italic; color: var(--rose); }
+
+    /* ── HORAIRES ── */
+    #horaires { background: var(--deep); color: var(--cream); }
+    #horaires .section-title { color: var(--cream); }
+    #horaires .section-label { color: var(--blush); }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0;
+      border: 1px solid rgba(232,201,184,0.2);
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 1.4rem;
+      border-bottom: 1px solid rgba(232,201,184,0.12);
+      transition: background 0.2s;
+    }
+
+    .hours-row:last-child { border-bottom: none; }
+    .hours-row:hover { background: rgba(232,201,184,0.05); }
+
+    .day-name {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blush);
+      min-width: 100px;
+    }
+
+    .day-hours {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--cream);
+      text-align: right;
+    }
+
+    .day-hours.closed {
+      color: var(--light-mid);
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--warm-white); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .contact-card-icon {
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-card-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .contact-card-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--deep);
+      line-height: 1.5;
+    }
+
+    .contact-card-value a {
+      color: var(--deep);
+      text-decoration: none;
+    }
+    .contact-card-value a:hover { color: var(--rose); }
+
+    /* ── SOCIAL ── */
+    #social { background: var(--cream); text-align: center; }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--deep);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--blush);
+      padding: 0.8rem 1.6rem;
+      transition: all 0.25s;
+    }
+    .social-link:hover {
+      background: var(--rose);
+      color: #fff;
+      border-color: var(--rose);
+    }
+
+    .social-link svg { width: 18px; height: 18px; fill: currentColor; }
+
+    /* ── MAP ── */
+    #map { background: var(--warm-white); padding-bottom: 0; }
+
+    .map-embed {
+      width: 100%;
+      height: 340px;
+      border: none;
+      display: block;
+      margin-top: 2.5rem;
+      filter: sepia(20%) saturate(90%);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep);
+      color: var(--blush);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+    }
+
+    footer a { color: var(--blush); text-decoration: none; }
+    footer a:hover { color: var(--cream); }
+
+    /* ── ORNAMENT ── */
+    .ornament {
+      text-align: center;
+      color: var(--gold);
+      font-size: 1rem;
+      letter-spacing: 0.8rem;
+      margin: 2rem 0;
+      opacity: 0.6;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero-name { font-size: 3rem; }
+      .hours-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── LANG HIDDEN ── */
+    [data-lang="en"] { display: none; }
+    body.lang-en [data-lang="fr"] { display: none; }
+    body.lang-en [data-lang="en"] { display: revert; }
+  </style>
+</head>
+<body>
+
+  <!-- Lang toggle -->
+  <div class="lang-toggle" role="navigation" aria-label="Language selector">
+    <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
+    <button id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="accueil">
+    <div class="hero-scissors">✦ ✦ ✦</div>
+    <h1 class="hero-name">Grain de <em>Folie</em></h1>
+    <p class="hero-tagline" data-lang="fr">Salon de Coiffure · Foncine-le-Haut</p>
+    <p class="hero-tagline" data-lang="en">Hair Salon · Foncine-le-Haut</p>
+    <div class="hero-divider"></div>
+    <p class="hero-address">
+      14 Grande Rue, 39460 Foncine-le-Haut<br/>
+      <a href="tel:+33384519912">+33 3 84 51 99 12</a>
+    </p>
+    <div class="hero-cta">
+      <a href="tel:+33384519912" class="btn btn-primary" data-lang="fr">Prendre rendez-vous</a>
+      <a href="tel:+33384519912" class="btn btn-primary" data-lang="en">Book an appointment</a>
+      <a href="#horaires" class="btn btn-outline" data-lang="fr">Nos horaires</a>
+      <a href="#horaires" class="btn btn-outline" data-lang="en">Opening hours</a>
+    </div>
+  </section>
+
+  <!-- ── HORAIRES ── -->
+  <section id="horaires">
+    <div class="section-inner">
+      <span class="section-label reveal" data-lang="fr">Horaires d'ouverture</span>
+      <span class="section-label reveal" data-lang="en">Opening hours</span>
+      <h2 class="section-title reveal" data-lang="fr">Quand nous <em>rendre visite</em></h2>
+      <h2 class="section-title reveal" data-lang="en">When to <em>visit us</em></h2>
+      <div class="hours-grid reveal">
+        <div class="hours-row">
+          <span class="day-name" data-lang="fr">Lundi</span>
+          <span class="day-name" data-lang="en">Monday</span>
+          <span class="day-hours">13:30 – 19:00</span>
+        </div>
+        <div class="hours-row">
+          <span class="day-name" data-lang="fr">Mardi</span>
+          <span class="day-name" data-lang="en">Tuesday</span>
+          <span class="day-hours">08:30 – 12:00 &amp; 13:30 – 19:00</span>
+        </div>
+        <div class="hours-row">
+          <span class="day-name" data-lang="fr">Mercredi</span>
+          <span class="day-name" data-lang="en">Wednesday</span>
+          <span class="day-hours">08:30 – 12:00 &amp; 13:30 – 19:00</span>
+        </div>
+        <div class="hours-row">
+          <span class="day-name" data-lang="fr">Jeudi</span>
+          <span class="day-name" data-lang="en">Thursday</span>
+          <span class="day-hours">08:30 – 12:00 &amp; 13:30 – 19:00</span>
+        </div>
+        <div class="hours-row">
+          <span class="day-name" data-lang="fr">Vendredi</span>
+          <span class="day-name" data-lang="en">Friday</span>
+          <span class="day-hours">08:30 – 12:00 &amp; 13:30 – 19:00</span>
+        </div>
+        <div class="hours-row">
+          <span class="day-name" data-lang="fr">Samedi</span>
+          <span class="day-name" data-lang="en">Saturday</span>
+          <span class="day-hours">08:00 – 14:00</span>
+        </div>
+        <div class="hours-row">
+          <span class="day-name" data-lang="fr">Dimanche</span>
+          <span class="day-name" data-lang="en">Sunday</span>
+          <span class="day-hours closed" data-lang="fr">Fermé</span>
+          <span class="day-hours closed" data-lang="en">Closed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact">
+    <div class="section-inner">
+      <span class="section-label reveal" data-lang="fr">Nous contacter</span>
+      <span class="section-label reveal" data-lang="en">Get in touch</span>
+      <h2 class="section-title reveal" data-lang="fr">Où nous <em>trouver</em></h2>
+      <h2 class="section-title reveal" data-lang="en">Where to <em>find us</em></h2>
+      <div class="contact-grid reveal">
+        <div class="contact-card">
+          <span class="contact-card-icon">📍</span>
+          <span class="contact-card-label" data-lang="fr">Adresse</span>
+          <span class="contact-card-label" data-lang="en">Address</span>
+          <span class="contact-card-value">
+            14 Grande Rue<br/>39460 Foncine-le-Haut<br/>France
+          </span>
+        </div>
+        <div class="contact-card">
+          <span class="contact-card-icon">📞</span>
+          <span class="contact-card-label" data-lang="fr">Téléphone</span>
+          <span class="contact-card-label" data-lang="en">Phone</span>
+          <span class="contact-card-value">
+            <a href="tel:+33384519912">+33 3 84 51 99 12</a>
+          </span>
+        </div>
+        <div class="contact-card">
+          <span class="contact-card-icon">✂️</span>
+          <span class="contact-card-label" data-lang="fr">Rendez-vous</span>
+          <span class="contact-card-label" data-lang="en">Appointments</span>
+          <span class="contact-card-value" data-lang="fr">Sur appel ou en direct</span>
+          <span class="contact-card-value" data-lang="en">By phone or walk-in</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MAP ── -->
+  <section id="map" style="padding-top: 0; padding-left: 0; padding-right: 0;">
+    <iframe
+      class="map-embed"
+      loading="lazy"
+      allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps/embed/v1/place?key=AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFMBWY&q=14+Grande+Rue,+39460+Foncine-le-Haut,+France"
+      title="Grain de Folie — carte"
+    ></iframe>
+  </section>
+
+  <!-- ── SOCIAL ── -->
+  <section id="social">
+    <div class="section-inner">
+      <div class="ornament">— ✦ —</div>
+      <span class="section-label reveal" style="text-align:center; display:block;" data-lang="fr">Retrouvez-nous</span>
+      <span class="section-label reveal" style="text-align:center; display:block;" data-lang="en">Follow us</span>
+      <h2 class="section-title reveal" style="text-align:center;" data-lang="fr">Sur les <em>réseaux</em></h2>
+      <h2 class="section-title reveal" style="text-align:center;" data-lang="en">On <em>social media</em></h2>
+      <div class="social-links reveal">
+        <a href="https://www.facebook.com/p/Salon-Grain-de-Folie-100063161654754/?locale=fr_FR" target="_blank" rel="noopener" class="social-link">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </a>
+        <a href="https://www.instagram.com/grain_de_folie_39460/" target="_blank" rel="noopener" class="social-link">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p>© 2025 Grain de Folie · 14 Grande Rue, 39460 Foncine-le-Haut · <a href="tel:+33384519912">+33 3 84 51 99 12</a></p>
+  </footer>
+
+  <script>
+    // ── Language toggle ──
+    function setLang(lang) {
+      document.body.classList.toggle('lang-en', lang === 'en');
+      document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.documentElement.lang = lang;
+      localStorage.setItem('lang', lang);
+    }
+
+    // Restore preference
+    const saved = localStorage.getItem('lang');
+    if (saved === 'en') setLang('en');
+
+    // ── Scroll reveal ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
